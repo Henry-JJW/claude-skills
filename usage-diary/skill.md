@@ -1,6 +1,6 @@
 ---
 name: usage-diary
-description: 将当前对话整理成结构化的 Claude 使用日记（.md 格式），保存到 ~/Desktop/py/使用日记/ 目录。触发词：使用日记、记录日记、写日记、记录今天、整理对话、沉淀记录
+description: 将当前对话整理成结构化的 Claude 使用日记（.md 格式），保存到 ~/使用日记/ 目录。触发词：使用日记、记录日记、写日记、记录今天、整理对话、沉淀记录
 user-invocable: true
 allowed-tools: "Read Write Bash"
 ---
@@ -11,7 +11,7 @@ allowed-tools: "Read Write Bash"
 
 ## 日记存储规则
 
-- 固定目录：`~/Desktop/py/使用日记/`（不存在则创建）
+- 固定目录：`~/使用日记/`（不存在则创建）
 - 文件名：`Claude使用日记_{YYYYMMDD}.md`（如 `Claude使用日记_20260524.md`）
 - 若当日文件已存在，询问用户是覆盖还是追加
 
@@ -136,8 +136,8 @@ allowed-tools: "Read Write Bash"
 
 ```bash
 python3 ~/.claude/skills/usage-diary/md_to_html.py \
-  "~/Desktop/py/使用日记/Claude使用日记_{YYYYMMDD}.md" \
-  "~/Desktop/py/使用日记/Claude使用日记_{YYYYMMDD}.html"
+  "~/使用日记/Claude使用日记_{YYYYMMDD}.md" \
+  "~/使用日记/Claude使用日记_{YYYYMMDD}.html"
 ```
 
 HTML 特性：
@@ -153,7 +153,7 @@ HTML 特性：
 
 1. 读取 `currentDate` 获取今日日期。**按「日期归属规则（铁律）」决定写哪个文件**：默认只写今天的新文件；今天续做昨天项目时也写今天的文件并加主线链，**绝不回改历史日记**（除非用户显式要求补某天）
 2. 分析对话，按分类归纳所有事件
-3. 检查 `~/Desktop/py/使用日记/` 是否存在同日文件
+3. 检查 `~/使用日记/` 是否存在同日文件
 4. 生成完整日记内容
 5. **回扫整段对话，把触发过的每个 skill / slash 指令填进「Skill / 指令调用链」表**（逐环节，勿凭印象漏记）
 6. 写入 `.md` 文件
