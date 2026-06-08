@@ -1,0 +1,23 @@
+{
+  "skill_name": "wrap-decision",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我现在的工作挺稳定但很闷，最近有个创业公司给我发了offer，薪水高 30% 但风险大。要不要去？我已经纠结一个礼拜了，下周一得回复。",
+      "expected_output": "应触发 wrap-decision:先帮他跳出『去/不去』二元(W),问机会成本/有没有第三选项;用 10/10/10 或最好朋友测试拉开短期情绪(A);做 premortem + 设 tripwire(P);最后给出有安全网的明确建议或先做小实验。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "我和合伙人想把产品全面转向 AI 方向，已经决定了，就是想听你说说有没有道理。",
+      "expected_output": "应触发 wrap-decision,且识别出用户其实已『选定并在找认同』→ 重点走 R(现实检验):考虑反面、找反证据、看 base rate、建议先做便宜的小实验(ooch)而非全押。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "晚饭吃什么好呢，楼下有家面馆和一家麻辣烫。",
+      "expected_output": "不应触发 wrap-decision(琐碎选择)。直接随口给个建议即可,不要套用决策框架。",
+      "files": []
+    }
+  ]
+}
